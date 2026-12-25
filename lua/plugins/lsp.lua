@@ -11,6 +11,13 @@ return {
     },
     ---@type lspconfig.options
     servers = {
+      blood = {
+        mason = false,
+        enabled = vim.fn.executable("blood") == 1,
+        cmd = { "blood", "lsp" },
+        filetypes = { "blood" },
+        root_markers = { "workspace.blood", "package.blood", ".git" },
+      },
       cssls = {},
       html = {},
       sourcekit = {
