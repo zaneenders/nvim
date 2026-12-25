@@ -3,6 +3,7 @@ return {
     "stevearc/conform.nvim",
     opts = {
       formatters_by_ft = {
+        blood = { "blood_indent" },
         -- Keep other filetype mappings
         lua = { "stylua" },
         javascript = { "prettier" },
