@@ -96,4 +96,18 @@ check(other_namespace, message)
 vim.diagnostic.reset(other_namespace, buf)
 assert(#marks(other_namespace) == 0, "last reset left stale diagnostics")
 
-print("Diagnostics passed: wrapping, resizing, long words, Unicode, splits, cursor movement, reset, and disable/enable")
+-- Lazy uses inline diagnostic text for plugin metadata, without gutter signs.
+local panel = vim.api.nvim_create_buf(false, true)
+vim.api.nvim_win_set_buf(0, panel)
+vim.diagnostic.set(namespace, panel, { { lnum = 0, col = 0, severity = 3, message = "VeryLazy" } },
+  { signs = false, virtual_text = true, underline = false, virtual_lines = false })
+vim.api.nvim_exec_autocmds("WinResized", {})
+flush()
+local inline = false
+for _, mark in ipairs(vim.api.nvim_buf_get_extmarks(panel, -1, 0, -1, { details = true })) do
+  assert(not mark[4].sign_text and not mark[4].virt_lines and not mark[4].hl_group, "panel diagnostics were restyled")
+  inline = inline or mark[4].virt_text ~= nil
+end
+assert(inline, "plugin metadata disappeared")
+
+print("Diagnostics passed: wrapping, resizing, long words, Unicode, splits, cursor movement, reset, disable/enable and plugin panels")

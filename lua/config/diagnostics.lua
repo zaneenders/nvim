@@ -58,7 +58,8 @@ function M.setup()
         local seen = {}
         for _, win in ipairs(vim.api.nvim_list_wins()) do
           local buf = vim.api.nvim_win_get_buf(win)
-          if not seen[buf] then
+          -- Plugin panels supply their own per-call diagnostic display options.
+          if not seen[buf] and vim.bo[buf].buftype == "" then
             seen[buf] = true
             vim.api.nvim_win_call(win, function()
               vim.diagnostic.show(nil, buf)
